@@ -3,12 +3,10 @@
 
 실행
     python3 main.py
-
-주의
-    이 코드는 어딘가 고장나 있습니다. 어디가 왜 고장났는지 찾는 것이
-    13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
+    python3 main.py 가계부
 """
 import csv
+import sys
 
 import config
 
@@ -89,7 +87,11 @@ def 분석하고_출력하기(남김, 설정):
 
 
 def main():
-    설정 = config.설정()
+    if len(sys.argv) >= 2:
+        이름 = sys.argv[1]
+    else:
+        이름 = config.사용할_도메인
+    설정 = config.DOMAINS[이름]
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
